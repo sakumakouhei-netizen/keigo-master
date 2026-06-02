@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ワクワク敬語マスター</title>
+    <style>
+        body {
+            font-family: 'Hiragino Maru Gothic ProN', 'ヒラギノ丸ゴ ProN', 'Meiryo UI', sans-serif;
+            background-color: #fef9e7;
+            color: #4a4a4a;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 30px auto 10px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 0 #edd185;
+            border: 3px solid #f39c12;
+            position: relative;
+        }
+        h1 { text-align: center; color: #e67e22; font-size: 28px; margin-top: 10px; text-shadow: 2px 2px 0px #fdebd0; }
+        h2 { color: #d35400; background: #fde6d2; padding: 10px 20px; border-radius: 50px; display: inline-block; font-size: 20px; box-shadow: 2px 2px 0px #e67e22; }
+        h3 { color: #2c3e50; border-bottom: 3px dashed #f39c12; padding-bottom: 5px; }
+        .card { background: #ebf5fb; border: 3px solid #5dade2; padding: 20px; margin: 20px 0; border-radius: 15px; }
+        .card strong { color: #2980b9; font-size: 18px; }
+        ul { margin: 10px 0 0 0; padding-left: 20px; }
+        li { margin-bottom: 8px; list-style-type: '📌 '; }
+        .example-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 20px; border-radius: 12px; overflow: hidden; border: 2px solid #34495e; }
+        .example-table th, .example-table td { padding: 12px; text-align: center; }
+        .example-table th { background-color: #34495e; color: white; font-size: 16px; }
+        .example-table td { background-color: #fff; border-bottom: 1px solid #ddd; font-size: 16px; }
+        .example-table tr:nth-child(even) td { background-color: #f9f9f9; }
+        .marker { background: linear-gradient(transparent 60%, #fffa90 0%); font-weight: bold; }
+        .point-word { color: #e74c3c; font-weight: bold; }
+        .btn { display: block; width: 80%; margin: 20px auto 10px auto; background: #2ecc71; color: white; padding: 15px; text-align: center; font-size: 18px; font-weight: bold; border-radius: 50px; box-shadow: 0 6px 0 #27ae60; border: none; cursor: pointer; transition: all 0.1s ease; }
+        .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #27ae60; }
+        
+        /* タイトル画面用メニューボタン */
+        .menu-btn { display: flex; justify-content: space-between; align-items: center; width: 85%; margin: 15px auto; padding: 18px; font-size: 20px; font-weight: bold; color: white; border-radius: 15px; border: none; cursor: pointer; transition: all 0.1s ease; }
+        .menu-btn:active { transform: translateY(4px); }
+        .btn-teinei { background: #d35400; box-shadow: 0 6px 0 #a04000; }
+        .btn-sonkei { background: #cb4335; box-shadow: 0 6px 0 #943126; }
+        .btn-kenjou { background: #673ab7; box-shadow: 0 6px 0 #512da8; }
+
+        /* クリアバッジ（進捗数が見えるように調整） */
+        .clear-badge { background: #fecb2f; color: #d35400; font-size: 14px; padding: 4px 10px; border-radius: 10px; box-shadow: 1px 1px 0px #a04000; font-weight: bold; }
+        .clear-badge.complete { background: #2ecc71; color: white; box-shadow: 1px 1px 0px #27ae60; }
+
+        /* クイズ画面ヘッダー周り */
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .quiz-info-box { display: flex; gap: 10px; align-items: center; }
+        .badge { background: #e67e22; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+        
+        /* ライフ用スタイル */
+        .life-badge { background: #2c3e50; color: #ffffff; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 16px; letter-spacing: 2px; border: 2px solid #34495e; }
+
+        .quiz-btn { display: block; width: 100%; background: #fff; color: #333; border: 3px solid #3498db; padding: 15px; margin: 12px 0; font-size: 18px; font-weight: bold; border-radius: 15px; cursor: pointer; text-align: left; box-shadow: 0 4px 0 #2980b9; transition: all 0.1s; }
+        .quiz-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #2980b9; }
+        .quiz-btn:hover { background: #ebf5fb; }
+        .quiz-btn.btn-correct { border-color: #2ecc71; box-shadow: 0 4px 0 #27ae60; background: #eafaf1; }
+        .quiz-btn.btn-incorrect { border-color: #e74c3c; box-shadow: 0 4px 0 #c0392b; background: #fdedec; }
+        .result-box { margin-top: 20px; padding: 15px; border-radius: 15px; text-align: center; font-size: 22px; font-weight: bold; display: none; }
+        .correct { background-color: #d4edda; color: #155724; border: 3px solid #c3e6cb; }
+        .incorrect { background-color: #f8d7da; color: #721c24; border: 3px solid #f5c6cb; }
+        .medal { font-size: 80px; text-align: center; margin: 20px 0; animation: bounce 1s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+        .footer { text-align: center; font-size: 14px; color: #7f8c8d; margin-top: 20px; margin-bottom: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ 敬語マスターへの道 ✨</h1>
+    
+    <div id="title-section">
+        <p style="font-size: 17px; text-align: center; font-weight: bold; margin-bottom: 30px; color: #666; line-height: 1.8;">
+            挑戦したい敬語のジャンルを選んでな！<br>
+            1回5問のテストに何度も挑戦して、<br>
+            <span class='marker' style="color:#d35400;">全20問すべての正解</span>を目指そう！
+        </p>
+        <button class="menu-btn btn-teinei" onclick="selectGenre(0)">
+            <span>① 丁寧語コース ➔</span>
+            <span id="badge-0" class="clear-badge">0 / 20</span>
+        </button>
+        <button class="menu-btn btn-sonkei" onclick="selectGenre(1)">
+            <span>② 尊敬語コース ➔</span>
+            <span id="badge-1" class="clear-badge">0 / 20</span>
+        </button>
+        <button class="menu-btn btn-kenjou" onclick="selectGenre(2)">
+            <span>③ 謙譲語コース ➔</span>
+            <span id="badge-2" class="clear-badge">0 / 20</span>
+        </button>
+
+        <button onclick="resetStorage()" style="display:block; margin:40px auto 0 auto; background:none; border:none; color:#95a5a6; text-decoration:underline; cursor:pointer; font-size:14px;">
+            クリア記録を最初からリセットする
+        </button>
+    </div>
+
+    <div id="learn-section" class="hidden">
+        <h2 id="learn-title">ここにタイトル</h2>
+        <p id="learn-intro">ここに導入文</p>
+        
+        <div id="learn-card" class="card">
+            <strong id="learn-card-title">💡 ここがポイント！</strong>
+            <ul id="learn-points"></ul>
+        </div>
+
+        <h3>変身表をチェック！</h3>
+        <table class="example-table" id="learn-table">
+            <thead>
+                <tr>
+                    <th id="table-th-left">いつもの言葉</th>
+                    <th id="table-th-right">変身後の言葉</th>
+                </tr>
+            </thead>
+            <tbody id="learn-table-body"></tbody>
+        </table>
+
+        <button id="start-quiz-btn" class="btn" onclick="goToQuiz()">クイズに挑戦する！ ➔</button>
+    </div>
+
+    <div id="quiz-section" class="hidden">
+        <div class="quiz-header">
+            <h2 id="quiz-title">✏️ クイズ</h2>
+            <div class="quiz-info-box">
+                <div id="quiz-progress" class="badge">第 1 問</div>
+                <div id="life-display" class="life-badge">HP ❤️❤️❤️</div>
+            </div>
+        </div>
+        <p id="quiz-question" style="font-size: 18px; font-weight: bold; margin-top: 15px;"></p>
+
+        <button id="choice0" class="quiz-btn" onclick="selectChoice(0)"></button>
+        <button id="choice1" class="quiz-btn" onclick="selectChoice(1)"></button>
+        <button id="choice2" class="quiz-btn" onclick="selectChoice(2)"></button>
+
+        <div id="result-box" class="result-box"></div>
+        <button id="next-btn" class="btn hidden" onclick="handleNext()"></button>
+    </div>
+
+    <div id="ending-section" class="hidden">
+        <h2 id="ending-title" style="background:#fecb2f; color:#d35400; box-shadow: 2px 2px 0px #d35400; display:block; text-align:center;">🎉 5問突破！ 🎉</h2>
+        <div class="medal" id="ending-medal">✨</div>
+        <p style="font-size: 18px; text-align: center; font-weight: bold;" id="ending-text">
+            ナイスファイト！
+        </p>
+        <button class="btn" style="background:#34495e; box-shadow:0 6px 0 #2c3e50;" onclick="backToTitle()">タイトルに戻る ➔</button>
+    </div>
+
+    <div id="gameover-section" class="hidden">
+        <h2 style="background:#34495e; color:#ffffff; box-shadow: 2px 2px 0px #2c3e50; display:block; text-align:center;">💀 ゲームオーバー 💀</h2>
+        <div class="medal">😭</div>
+        <p style="font-size: 18px; text-align: center; font-weight: bold; color: #e74c3c;">
+            あきまへん！ライフがゼロになってしまいました…！
+        </p>
+        <p style="text-align: center; color:#7f8c8d;">
+            敬語は一日にして成らず。もう一回特訓や！
+        </p>
+        <button class="btn" style="background:#e74c3c; box-shadow:0 6px 0 #c0392b;" onclick="backToTitle()">タイトルに戻る ➔</button>
+    </div>
+
+</div>
+
+<div class="footer">
+    &copy; 2026 sakuma.kouhei All Rights Reserved.
+</div>
+
+<script>
+    // ※ 問題データに識別用の「id」を連番(0〜19)で追加しました。
+    const stepData = [
+        {
+            type: "丁寧語",
+            color: { main: "#d35400", bg: "#fde6d2", border: "#f39c12", cardBg: "#ebf5fb", cardBorder: "#5dade2", thBg: "#34495e" },
+            intro: "丁寧語は、お話しする相手に<span class='marker'>「丁寧な気持ち」を直接伝える</span>まほうの言葉です！相手が誰であっても使える、一番きほんで大切な敬語だよ。",
+            points: [
+                "お話の終わりに<span class='point-word'>「〜です」「〜ます」「〜ございます」</span>をつける！",
+                "言葉の頭に<span class='point-word'>「お」</span>や<span class='point-word'>「ご」</span>をつけることもあります（例：お水、ごはん）。"
+            ],
+            tableHeader: ["いつもの言葉", "丁寧語（へんしん！）"],
+            tableRows: [
+                ["行く / 来る", "行きます / 来ます"],
+                ["美味しい", "美味しいです"],
+                ["ある", "あります / ございます"]
+            ],
+            quizzes: [
+                { id: 0, question: "「あそこに犬がいる」を丁寧語に直すとどれかな？", choices: ["あそこに犬がいます。", "あそこに犬がおられます。", "あそこに犬がいらっしゃいます。"], answer: 0, comment: "「いる」に「ます」をつけた「います」が正しい丁寧語やで！" },
+                { id: 1, question: "「このリンゴは美味しい」を丁寧語としてふさわしい表現にするとどれ？", choices: ["このリンゴは美味しいです。", "このおリンゴは美味しいです。", "こちらのリンゴは美味しく召し上がります。"], answer: 0, comment: "何でも「お」をつければ良いわけじゃないので、シンプルな「美味しいです」が正解！" },
+                { id: 2, question: "「明日は休みだ」を丁寧語に直すとどれかな？", choices: ["明日はお休みになられます。", "明日は休みです。", "明日はお休みでございます。"], answer: 1, comment: "シンプルに「です」をつなげる「明日は休みです」が一番自然な丁寧語！" },
+                { id: 3, question: "言葉を綺麗にするために「お」や「ご」をつける丁寧語の仲間を何という？", choices: ["美化語（びかご）", "尊敬語（そんけいご）", "謙譲語（けんじょうご）"], answer: 0, comment: "言葉を綺麗にする「お・ご」は丁寧語の仲間の「美化語」って言うんやで！" },
+                { id: 4, question: "「これでおわりです」をさらに丁寧に、高級ホテルのような言い方にするならどれ？", choices: ["これでおわりでございます。", "これでおわりになります。", "これでおわりでいらっしゃいます。"], answer: 0, comment: "「〜です」のさらに丁寧な形が「〜でございます」やね！" },
+                { id: 5, question: "「昨日、映画を見た」を丁寧語に直すとどれ？", choices: ["昨日、映画を見ました。", "昨日、映画を拝見しました。", "昨日、映画をご覧になりました。"], answer: 0, comment: "自分の行動に「ました」をつけるだけでバッチリ丁寧語になります！" },
+                { id: 6, question: "「今日の天気は良い」を丁寧語にするとどれ？", choices: ["今日の天気は良いです。", "今日の天気はよろしいです。", "今日の天気は良うございます。"], answer: 0, comment: "「良い」にそのまま「です」をつけた「良いです」がシンプルで正しい丁寧語です！" },
+                { id: 7, question: "「机の上にペンがある」をさらに上品な丁寧語にするならどれ？", choices: ["机の上にペンがございます。", "机の上にペンがあります。", "机の上にペンがいらっしゃいます。"], answer: 0, comment: "「あります」でも正解ですが、「ございます」にするとより上品な丁寧語になります！" },
+                { id: 8, question: "友達の家を「訪問する」ときに持っていくお菓子（みやげ）。丁寧語（美化語）にするなら？", choices: ["おみやげ", "ごみみやげ", "てみやげ"], answer: 0, comment: "和語（日本の古い言葉）には「お」をつけるので「おみやげ」が正解！" },
+                { id: 9, question: "会社で使う「名刺」。丁寧語（美化語）として「お」や「ご」をつけるならどっち？", choices: ["お名刺（おめいし）", "ご名刺（ごめいし）", "名刺です"], answer: 1, comment: "漢語（音読みの言葉）には「ご」をつけることが多いので、「ご名刺」が綺麗やね！" },
+                { id: 10, question: "「それは無理だ」をビジネスでも使える丁寧な言い方にするならどれ？", choices: ["それは無理です。", "それは難しいです。", "それはいたしかねます。"], answer: 1, comment: "「無理です」だと少しキツいので、「難しいです」と表現すると丁寧でマイルドになります！" },
+                { id: 11, question: "「今、手が離せない」を電話対応などで丁寧に伝えるなら？", choices: ["今、手が離せません。", "ただいま、席を外しております。", "ただいま、手が離せない状態です。"], answer: 0, comment: "「離せない」に「ません」を付けた「手が離せません」が真っ直ぐな丁寧語です！" },
+                { id: 12, question: "「お腹が減った」を上品な丁寧語（美化語）にするならどれ？", choices: ["お腹が減りました。", "お腹が空きました。", "小腹が減りました。"], answer: 1, comment: "「減る」より「空（す）く」を使い、「お腹が空きました」とするのがより上品です！" },
+                { id: 13, question: "「あの人は誰？」を丁寧な言葉で尋ねるならどれ？", choices: ["あの方はどなたですか？", "あの人はどなたですか？", "あの方は誰ですか？"], answer: 0, comment: "「あの人➔あの方」「誰➔どなた」とセットで丁寧にするのがバッチリです！" },
+                { id: 14, question: "「さっき言ったこと」を少し丁寧に振り返る表現はどれ？", choices: ["先ほど言ったこと", "さきほどお話ししたこと", "さっき申したこと"], answer: 1, comment: "「さっき➔先ほど」「言った➔お話しした」と繋ぐと綺麗な丁寧語になります！" },
+                { id: 15, question: "「これ、いいね！」を丁寧に大人の表現にするならどれ？", choices: ["これ、いいですね！", "こちらは大変素晴らしいですね！", "こちらはよろしいですね！"], answer: 1, comment: "「いいですね」も正解ですが、「大変素晴らしいですね」にするとより丁寧さが際立ちます！" },
+                { id: 16, question: "「頑張ってね」を後輩や同僚に丁寧にエールを送る言葉にするなら？", choices: ["頑張ってくださいね。", "応援しております。", "ご健闘をお祈りします。"], answer: 0, comment: "親しい間柄で丁寧に言うなら、シンプルに「頑張ってくださいね」が使いやすいです！" },
+                { id: 17, question: "「トイレはどこ？」を丁寧に案内してもらう時の聞き方はどれ？", choices: ["お手洗いはどちらですか？", "トイレはどこですか？", "お手洗いはどこにありますか？"], answer: 0, comment: "「トイレ➔お手洗い」「どこ➔どちら」と言い換えるのが美化語・丁寧語の基本です！" },
+                { id: 18, question: "「お金」を美しく丁寧にした美化語の表現はどれ？", choices: ["おかね", "お足（おあし）", "ご資金"], answer: 0, comment: "日常的に言葉を飾る場合は、頭に「お」をつけて「お財布」や「お金」と言います！" },
+                { id: 19, question: "「もう一度言って」を丁寧に頼むときの表現はどれ？", choices: ["もう一度言ってください。", "もう一度おっしゃってください。", "もう一度教えてください。"], answer: 0, comment: "シンプルに「〜してください」をつける「もう一度言ってください」が正しい丁寧語の依頼です！" }
+            ]
+        },
+        {
+            type: "尊敬語",
+            color: { main: "#cb4335", bg: "#fadbd8", border: "#cb4335", cardBg: "#fdedec", cardBorder: "#f5b7b1", thBg: "#e74c3c" },
+            intro: "尊敬語は、<span class='marker'>「お話し相手」や「ウワテの人（先生や目上の人）」を高める</span>言葉です！相手の行動に対して使います。自分には絶対に変な風に使っちゃダメだよ！",
+            points: [
+                "相手の行動を<span class='point-word'>「お（ご）〜になる」</span>の形にする！",
+                "「行く ➔ <span class='point-word'>いらっしゃる</span>」のように、言葉自体がスペシャル変身するものがある！"
+            ],
+            tableHeader: ["相手のいつもの行動", "尊敬語（お相手を高める！）"],
+            tableRows: [
+                ["行く / 来る / いる", "いらっしゃる / おいでになる"],
+                ["言う", "おっしゃる"],
+                ["食べる / 飲む", "召し上がる"]
+            ],
+            quizzes: [
+                { id: 0, question: "先生が職員室で「お弁当を食べる」とき、尊敬語にするとどれが正しい？", choices: ["先生がお弁当をいただきます。", "先生がお弁当を召し上がります。", "先生がお弁当を食べられます。"], answer: 1, comment: "お相手（先生）が食べる時は「召し上がる」が正しい尊敬語！" },
+                { id: 1, question: "社長がこちらに「来る」ことを、尊敬語で言うとどれ？", choices: ["社長がこちらに参ります。", "社長がこちらに見えられます。", "社長がこちらにいらっしゃいます。"], answer: 2, comment: "「来る」の尊敬語は「いらっしゃる」がバッチリ決まるね！" },
+                { id: 2, question: "先生が私に「言った」ことを、尊敬語で表すとどれ？", choices: ["先生がおっしゃいました。", "先生が申されました。", "先生が言われました。"], answer: 0, comment: "相手が「言う」の尊敬語は「おっしゃる」やね！" },
+                { id: 3, question: "先輩が新しい本を「読んでいる」とき、尊敬語として正しいのはどれ？", choices: ["先輩が新しい本を拝読されています。", "先輩が新しい本を読まれています。", "先輩が新しい本をお読みになっています。"], answer: 2, comment: "「お〜になる」の形を使った「お読みになっています」が綺麗な尊敬語！" },
+                { id: 4, question: "お客様が会社の場所を「知っている」ことを尊敬語でいうと？", choices: ["お客様がご存知（ぞんじ）です。", "お客様が存じ上げております。", "お客様が知っていらっしゃいます。"], answer: 0, comment: "相手が「知っている」の尊敬語は「ご存知（ぞんじ）」が正解！" },
+                { id: 5, question: "先生が私の家へ「来る」とき、より引き締まったかっこいい尊敬語にするならどれ？", choices: ["先生がおいでになります。", "先生が参られます。", "先生が伺います。"], answer: 0, comment: "「来る」の尊敬語は「いらっしゃる」のほかに「おいでになる」もよく使うよ！" },
+                { id: 6, question: "お客様がソファーに「座る」とき、なんと言って案内する？", choices: ["どうぞお座りになってください。", "どうぞお掛けください。", "どうぞお座りしてください。"], answer: 1, comment: "「座る」の尊敬語は「お掛けになる」。「どうぞお掛けください」がとてもスマート！" },
+                { id: 7, question: "社長が新しい服を「着ている」とき、尊敬語に直すとどれ？", choices: ["社長が新しい服をお召し（めし）になっています。", "社長が新しい服を着用されています。", "社長が新しい服をいただいています。"], answer: 0, comment: "「着る」の特別な尊敬語は「お召し（めし）になる」です！" },
+                { id: 8, question: "先生が「寝る」ことを尊敬語で上品に言うとどれかな？", choices: ["先生がお休みになります。", "先生が寝られます。", "先生がご睡眠されます。"], answer: 0, comment: "「寝る」の尊敬語は「お休みになる」です。ホテルなどでもよく使う言葉だね！" },
+                { id: 9, question: "お客様が「明日の会議に出席するかどうか」を尋ねるとき、正しい尊敬語は？", choices: ["明日、ご出席になりますか？", "明日、ご出席いたしますか？", "明日、出席されますか？"], answer: 0, comment: "「ご〜になる」の形をあてはめた「ご出席になりますか？」がとっても綺麗！" },
+                { id: 10, question: "取引先の人が「風邪をひいた」ことを、お見舞いのメールなどで気遣う尊敬語は？", choices: ["お風邪を召されたとお聞きしました。", "風邪をひかれたとお聞きしました。", "お風邪をひいたと伺いました。"], answer: 0, comment: "「風邪をひく➔風邪を召す」という特別な尊敬表現があるんやで！" },
+                { id: 11, question: "先生が「新しい車を買った」とき、尊敬語で表現するならどれ？", choices: ["先生が新しい車をお買いになりました。", "先生が新しい車をご購入されました。", "先生が新しい車を買い求められました。"], answer: 0, comment: "「お〜になる」の法則を使った「お買いになりました」が最も美しい日本語です！" },
+                { id: 12, question: "上司が会議を「もう終わらせた」ことを、周囲に伝える尊敬語はどれ？", choices: ["部長が会議を終了されました。", "部長が会議を切り上げられました。", "部長が会議をお終えになりました。"], answer: 2, comment: "「終える」に「お〜になる」をつけて「お終え（おえ）になりました」が綺麗です！" },
+                { id: 13, question: "お客様の「意見や考え」を、こちらが高めて表現するときは何て言う？", choices: ["お客様のご意見", "お客様のご意向（いこう）", "お客様の存じ上げ"], answer: 1, comment: "相手の考えや希望を高く言うときは「ご意向（ごいこう）」をよく使います！" },
+                { id: 14, question: "社長の「奥さん」のことを、尊敬の気持ちを込めて呼ぶときはどれ？", choices: ["社長の奥様", "社長の令夫人（れいふじん）", "社長の奥さん"], answer: 1, comment: "ビジネスやかしこまった席では、他人の妻を「令夫人（れいふじん）」と呼ぶと最高峰の敬意になります！" },
+                { id: 15, question: "先生が学校を「休む」とき、スケジュール表に書く正しい尊敬語は？", choices: ["先生がご休暇されます。", "先生がお休みになられます。", "先生がお休みになります。"], answer: 2, comment: "「お休みになられる」は二重敬語。「お休みになります」がスッキリ正しいです！" },
+                { id: 16, question: "先輩が「テニスをやっている」とき、その行動を敬う言い方はどれ？", choices: ["先輩がテニスをなさっています。", "先輩がテニスをされています。", "先輩がテニスを遊ばされています。"], answer: 0, comment: "「する」の尊敬語は「なさる」。「なさっています」がベスト！" },
+                { id: 17, question: "お客様が「お茶をもう一杯飲む？」と聞くときの正しい尊敬表現は？", choices: ["お茶をもう一杯召し上がりますか？", "お茶をもう一杯いかがされますか？", "お茶をもう一杯飲まれますか？"], answer: 0, comment: "「飲む」の尊敬語も、食べる時と同じく「召し上がる」を使いましょう！" },
+                { id: 18, question: "部長が「資料をチェックしてくれた」とき、なんと言うのが正しい？", choices: ["部長が資料をご覧になりました。", "部長が資料を拝見しました。", "部長が資料を査収されました。"], answer: 0, comment: "見るの尊敬語は「ご覧になる」です。上司の行動なのでこちらが正解！" },
+                { id: 19, question: "お客様が会社に「帰る」とき、お見送りで使う正しい尊敬語は？", choices: ["お客様がお戻りになります。", "お客様がお帰りになられます。", "お客様がお帰りになります。"], answer: 2, comment: "「お帰りになります」が正解！「お帰りになられる」は二重敬語なので注意！" }
+            ]
+        },
+        {
+            type: "謙譲語",
+            color: { main: "#673ab7", bg: "#e8daef", border: "#673ab7", cardBg: "#f3e5f5", cardBorder: "#d1c4e9", thBg: "#673ab7" },
+            intro: "謙譲語は、目上の人の前で、<span class='marker'>「自分の立場をグッと低くする」</span>ことで、間接的に相手を高める言葉です。自分の行動に対して使うよ！",
+            points: [
+                "自分の行動を<span class='point-word'>「お（ご）〜する」「〜いたす」</span>の形にする！",
+                "「食べる ➔ <span class='point-word'>いただく</span>」のように、自分を低くする特別な変身があるよ！"
+            ],
+            tableHeader: ["自分のいつもの行動", "謙譲語（自分を低くする！）"],
+            tableRows: [
+                ["行く / 来る", "伺う（うかがう） / 参る"],
+                ["言う", "申す（もうす） / 申し上げる"],
+                ["食べる / もらう", "いただく"]
+            ],
+            quizzes: [
+                { id: 0, question: "¾q客さんに対して、自分の名前を「〇〇と言う」とき、謙譲語にするとどれ？", choices: ["私は〇〇とおっしゃいます。", "私は〇〇と言います。", "私は〇〇と申します。"], answer: 2, comment: "自分の名前を名乗る（言う）時は、自分を下げる「申す（もうす）」が正解！" },
+                { id: 1, question: "上司の家に「行く」ことを、へりくだって（謙譲語で）言うとどれ？", choices: ["上司の家に伺います。", "上司の家にいらっしゃいます。", "上司の家に参られます。"], answer: 0, comment: "相手のテリトリーに行く時は、自分を低くして「伺う（うかがう）」を使うのが超スマート！" },
+                { id: 2, question: "上司からお土産を「もらう」とき、謙譲語（へりくだった表現）にするとどれ？", choices: ["お土産をいただきます。", "お土産を拝見します。", "お土産をちょうだいされます。"], answer: 0, comment: "「もらう」「食べる」の謙譲語は「いただく」が正解やで！" },
+                { id: 3, question: "相手にもらったメールや書類を「見る」とき、謙譲語で何て言う？", choices: ["拝見（はいけん）します。", "ご覧（ごらん）になります。", "見させていただきます。"], answer: 0, comment: "「見る」の謙譲語は「拝見（はいけん）する」です。文字通り、拝んで見るという意味だよ！" },
+                { id: 4, question: "自分が相手のことを「知っている」とき、謙譲語で表現するとどれ？", choices: ["知っております。", "ご存知です。", "存じ上げております。"], answer: 2, comment: "自分の知識（知っていること）をへりくだる時は「存じ上げております」を使います！" },
+                { id: 5, question: "上司に「明日、そちらに行きます」と伝えるとき、正しい謙譲語は？", choices: ["明日、そちらへ参ります。", "明日、そちらへ伺います。", "明日、そちらへいらっしゃいます。"], answer: 1, comment: "相手のいる場所へ向かう（行く）ときは、相手に敬意を表して「伺う（うかがう）」を使うよ！" },
+                { id: 6, question: "お客様から「質問をされた」ので、自分がこれから「答える・説明する」ときの謙譲語は？", choices: ["私からご説明いたします。", "私からご説明になります。", "私から説明されます。"], answer: 0, comment: "「ご〜いたす」の形を使った「ご説明いたします」が正しい謙譲語です！" },
+                { id: 7, question: "自分が会社の社長を「手伝う」とき、謙譲語にするならどれ？", choices: ["社長をお手伝いいたします。", "社長をお手伝いになります。", "社長を手伝われます。"], answer: 0, comment: "自分の「手伝う」という行動を下げるので「お手伝いいたします」がバッチリ！" },
+                { id: 8, question: "お客様を会議室へ「案内する（連れていく）」とき、引き締まった謙譲表現は？", choices: ["会議室へご案内いたします。", "会議室へお連れします。", "会議室へいざないます。"], answer: 0, comment: "「ご案内いたします」と言えると、ビジネスシーンでも超一流やね！" },
+                { id: 9, question: "先生に「後で電話をかける」と伝えるとき、正しい謙譲表現はどれ？", choices: ["後ほどお電話いたします。", "後ほどお電話になります。", "後ほどお電話を差し上げられます。"], answer: 0, comment: "自分が電話をする（かける）時は「お電話いたします」を使おう！" },
+                { id: 10, question: "自分の「家」を目上の人にへりくだって伝えるときの表現はどれ？", choices: ["マイホーム", "自宅（じたく）", "弊社（へいしゃ）"], answer: 1, comment: "自分の家をへりくだって言う場合はシンプルに「自宅（じたく）」、または「拙宅（せったく）」と言います！" },
+                { id: 11, question: "相手の会社に「メールを送る」とき、自分の行動を謙譲語で表すと？", choices: ["メールをご送付いたしました。", "メールを送信されました。", "メールをお送りいたしました。"], answer: 2, comment: "「お〜する」の法則に則った「お送りいたしました」が自然な謙譲表現です！" },
+                { id: 12, question: "上司のために「スケジュールを調整する」ときの謙譲表現はどれ？", choices: ["スケジュールを調整いたします。", "スケジュールを調整させていただきます。", "スケジュールをご調整いたします。"], answer: 0, comment: "自分がやる調整業務なので「調整いたします」がスマートです！" },
+                { id: 13, question: "お客様に「お土産をあげる（渡す）」とき、謙譲語でなんて言う？", choices: ["お土産を差し上げます。", "お土産をプレゼントします。", "お土産を落としにいきます。"], answer: 0, comment: "「あげる」の謙譲語は「差し上げる」を使います。相手を敬う形になるよ！" },
+                { id: 14, question: "取引先の人に「荷物を預かる」と伝えるときの謙譲表現はどれ？", choices: ["お荷物をお預かりいたします。", "お荷物をお預かりになります。", "お荷物をキープいたします。"], answer: 0, comment: "「お〜いたす」をあてはめた「お預かりいたします」が最も美しいです！" },
+                { id: 15, question: "上司から「これ知ってる？」と聞かれ、「知らない」と答える時の謙譲語は？", choices: ["存じ上げません。", "知り得ません。", "ご存知ありません。"], answer: 0, comment: "「知る」の謙譲語「存ずる」を否定にして「存じ上げません」が正解です！" },
+                { id: 16, question: "お客様に「明日また会いにきます」と伝えるとき、正しい謙譲語はどれ？", choices: ["明日またお会いしに参ります。", "明日またお目にかかります。", "明日またお会いになられます。"], answer: 1, comment: "「会う」の特別な謙譲語は「お目にかかる」です。これが言えたらプロ！" },
+                { id: 17, question: "先生の書いた「本を読んだ」ことを、へりくだって伝える表現はどれ？", choices: ["先生の本を拝読（はいどく）しました。", "先生の本をご覧になりました。", "先生の本を読みふけりました。"], answer: 0, comment: "「読む」の謙譲語は「拝読（はいどく）する」です。相手の本を敬って読みます！" },
+                { id: 18, question: "自分の「夫や妻（パートナー）」のことを、上司に話すときの正しい謙譲呼称は？", choices: ["主人（しゅじん） / 家内（かない）", "旦那さん / 奥さん", "夫 / 妻"], answer: 2, comment: "ビジネスシーンや公の場では、身内のことはシンプルに「夫」「妻」と呼ぶのが最も適切です！" },
+                { id: 19, question: "上司に「ちょっと質問したいことがある」ときの正しい謙譲の切り出し方は？", choices: ["お聞きしたいことがございます。", "伺いたいことがございます。", "ご質問させていただきたいです。"], answer: 1, comment: "「聞く」の謙譲語「伺う（うかがう）」を使い、「伺いたいことがございます」とするのが一番綺麗です！" }
+            ]
+        }
+    ];
+
+    const QUESTIONS_PER_STEP = 5; // 1回あたりの出題数
+
+    let activeGenreQuizzes = []; 
+    let currentGenreIndex = 0;   
+    let currentQuizIndex = 0;    
+    let lives = 3; 
+
+    // 今回の1回の挑戦（最大5問）の中で正解できた問題のIDを一時的に記録する配列
+    let temporaryCorrectIds = [];
+
+    // アプリ起動時に保存された実績（正解数）を読み込む
+    window.onload = function() {
+        loadClearRecords();
+    }
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    // ★ 賢く問題を選出するロジックに変更
+    function selectGenre(genreIndex) {
+        currentGenreIndex = genreIndex;
+        currentQuizIndex = 0;
+        lives = 3;
+        temporaryCorrectIds = []; // リセット
+
+        const step = stepData[currentGenreIndex];
+        
+        // 過去にこのジャンルで正解した問題のIDリストを取得
+        const clearedIds = getClearedIds(currentGenreIndex);
+
+        // 未正解の問題と、すでに正解済みの問題に分ける
+        const uncompletedQuizzes = step.quizzes.filter(q => !clearedIds.includes(q.id));
+        const completedQuizzes = step.quizzes.filter(q => clearedIds.includes(q.id));
+
+        // それぞれシャッフルする
+        shuffleArray(uncompletedQuizzes);
+        shuffleArray(completedQuizzes);
+
+        // 未正解のものを優先し、足りない分は正解済みから補填して5問セットを作る
+        const combined = [...uncompletedQuizzes, ...completedQuizzes];
+        activeGenreQuizzes = combined.slice(0, QUESTIONS_PER_STEP);
+
+        // 選択肢のシャッフル
+        activeGenreQuizzes.forEach(quiz => {
+            const quizCopy = JSON.parse(JSON.stringify(quiz)); // 参照を切る
+            const correctString = quizCopy.choices[quizCopy.answer];
+            shuffleArray(quizCopy.choices);
+            quiz.choices = quizCopy.choices;
+            quiz.answer = quizCopy.choices.indexOf(correctString);
+        });
+
+        document.getElementById('title-section').classList.add('hidden');
+        showLearnPage();
+    }
+
+    function showLearnPage() {
+        document.getElementById('quiz-section').classList.add('hidden');
+        document.getElementById('ending-section').classList.add('hidden');
+        document.getElementById('gameover-section').classList.add('hidden'); 
+        document.getElementById('learn-section').classList.remove('hidden');
+        window.scrollTo(0, 0);
+
+        const step = stepData[currentGenreIndex];
+        const titleEl = document.getElementById('learn-title');
+        titleEl.innerText = `【学習】${step.type}を学ぼう！`;
+        titleEl.style.background = step.color.bg;
+        titleEl.style.color = step.color.main;
+        titleEl.style.boxShadow = `2px 2px 0px ${step.color.main}`;
+
+        document.getElementById('learn-intro').innerHTML = step.intro;
+
+        const cardEl = document.getElementById('learn-card');
+        cardEl.style.backgroundColor = step.color.cardBg;
+        cardEl.style.borderColor = step.color.cardBorder;
+        document.getElementById('learn-card-title').style.color = step.color.main;
+
+        const pointsEl = document.getElementById('learn-points');
+        pointsEl.innerHTML = step.points.map(p => `<li>${p}</li>`).join('');
+
+        document.getElementById('table-th-left').innerText = step.tableHeader[0];
+        document.getElementById('table-th-right').innerText = step.tableHeader[1];
+        document.getElementById('table-th-left').style.backgroundColor = step.color.thBg;
+        document.getElementById('table-th-right').style.backgroundColor = step.color.thBg;
+
+        const tbody = document.getElementById('learn-table-body');
+        tbody.innerHTML = step.tableRows.map(row => 
+            `<tr><td>${row[0]}</td><td><span class='point-word'>${row[1]}</span></td></tr>`
+        ).join('');
+
+        const startBtn = document.getElementById('start-quiz-btn');
+        startBtn.innerText = `${step.type}クイズに挑戦する！ ➔`;
+        startBtn.style.backgroundColor = step.color.main;
+        startBtn.style.boxShadow = `0 6px 0 ${step.color.thBg}`;
+    }
+
+    function goToQuiz() {
+        document.getElementById('learn-section').classList.add('hidden');
+        document.getElementById('quiz-section').classList.remove('hidden');
+        updateLifeDisplay(); 
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const step = stepData[currentGenreIndex];
+        const quiz = activeGenreQuizzes[currentQuizIndex];
+        
+        document.getElementById('quiz-title').innerText = `✏️ ${step.type}クイズ！`;
+        document.getElementById('quiz-progress').innerText = `第 ${currentQuizIndex + 1} / ${QUESTIONS_PER_STEP} 問`;
+        document.getElementById('quiz-question').innerText = `【問題】${quiz.question}`;
+        
+        for (let i = 0; i < 3; i++) {
+            const btn = document.getElementById(`choice${i}`);
+            btn.innerText = `${i + 1}．${quiz.choices[i]}`;
+            btn.className = "quiz-btn";
+            btn.disabled = false;
+        }
+        
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('next-btn').classList.add('hidden');
+    }
+
+    function selectChoice(selectedIndex) {
+        const quiz = activeGenreQuizzes[currentQuizIndex];
+        const resultBox = document.getElementById('result-box');
+        const nextBtn = document.getElementById('next-btn');
+        
+        for (let i = 0; i < 3; i++) {
+            document.getElementById(`choice${i}`).disabled = true;
+        }
+        
+        resultBox.style.display = "block";
+        
+        if (selectedIndex === quiz.answer) {
+            document.getElementById(`choice${selectedIndex}`).classList.add('btn-correct');
+            resultBox.className = "result-box correct";
+            resultBox.innerHTML = `🎉 大正解！完ペキや！<br><span style='font-size:16px;'>${quiz.comment}</span>`;
+            
+            // ★ 今回正解した問題のIDを一時キープに保存
+            if (!temporaryCorrectIds.includes(quiz.id)) {
+                temporaryCorrectIds.push(quiz.id);
+            }
+
+            if (currentQuizIndex + 1 < QUESTIONS_PER_STEP) {
+                nextBtn.innerText = "次の問題へ ➔";
+            } else {
+                nextBtn.innerText = "結果発表へ！ ➔";
+            }
+            nextBtn.classList.remove('hidden');
+            
+        } else {
+            document.getElementById(`choice${selectedIndex}`).classList.add('btn-incorrect');
+            resultBox.className = "result-box incorrect";
+            
+            lives--; 
+            updateLifeDisplay(); 
+            
+            if (lives > 0) {
+                resultBox.innerHTML = `❌ あらら！間違い！<br><span style='font-size:16px;'>ライフが減っちゃった！もう一度よ〜く考えてみてな！</span>`;
+                setTimeout(() => {
+                    for (let i = 0; i < 3; i++) {
+                        if (i !== selectedIndex) {
+                            document.getElementById(`choice${i}`).disabled = false;
+                        }
+                    }
+                }, 1200);
+            } else {
+                resultBox.innerHTML = `💀 ライフゼロ！ゲームオーバー！ 💀`;
+                setTimeout(() => {
+                    document.getElementById('quiz-section').classList.add('hidden');
+                    document.getElementById('gameover-section').classList.remove('hidden');
+                }, 1500);
+            }
+        }
+    }
+
+    function handleNext() {
+        currentQuizIndex++;
+
+        if (currentQuizIndex < QUESTIONS_PER_STEP) {
+            showQuestion();
+        } else {
+            // ★ 5問終わったら、一時キープしていた正解IDを本保存（LocalStorage）に合流させる
+            const step = stepData[currentGenreIndex];
+            const oldClearedIds = getClearedIds(currentGenreIndex);
+            
+            // 重複しないように合流
+            temporaryCorrectIds.forEach(id => {
+                if (!oldClearedIds.includes(id)) {
+                    oldClearedIds.push(id);
+                }
+            });
+            
+            // 新しい正解リストを保存
+            saveClearedIds(currentGenreIndex, oldClearedIds);
+
+            document.getElementById('quiz-section').classList.add('hidden');
+            
+            const totalCount = oldClearedIds.length;
+            const endingTextEl = document.getElementById('ending-text');
+            const medalEl = document.getElementById('ending-medal');
+
+            if (totalCount >= 20) {
+                document.getElementById('ending-title').innerText = `👑 【${step.type}】完全制覇！！！ 👑`;
+                medalEl.innerText = "👑✨🥇✨👑";
+                endingTextEl.innerHTML = `ものすごいわ！全20問すべてに正解したで！<br>これであなたも正真正銘の完ペキな【${step.type}マスター】や！`;
+            } else {
+                document.getElementById('ending-title').innerText = `🎉 5問突破！お疲れ様！ 🎉`;
+                medalEl.innerText = "✨👍✨";
+                endingTextEl.innerHTML = `今回の挑戦で新しく正解を積み上げたで！<br>現在の合計正解数は <strong style="font-size:24px; color:#e67e22;">${totalCount} / 20 問</strong> や！<br>何回も挑戦して全問コンプリートを目指そう！`;
+            }
+            
+            document.getElementById('ending-section').classList.remove('hidden');
+        }
+    }
+
+    function updateLifeDisplay() {
+        const lifeEl = document.getElementById('life-display');
+        let hearts = "";
+        for(let i=0; i<3; i++) {
+            if (i < lives) {
+                hearts += "❤️";
+            } else {
+                hearts += "💔"; 
+            }
+        }
+        lifeEl.innerHTML = `HP <span style="text-shadow: 0 0 5px #fff;">${hearts}</span>`;
+    }
+
+    function backToTitle() {
+        document.getElementById('learn-section').classList.add('hidden');
+        document.getElementById('quiz-section').classList.add('hidden');
+        document.getElementById('ending-section').classList.add('hidden');
+        document.getElementById('gameover-section').classList.add('hidden');
+        
+        loadClearRecords(); // タイトルに戻るタイミングでマークと数値を再描画
+        document.getElementById('title-section').classList.remove('hidden');
+        window.scrollTo(0, 0);
+    }
+
+    // ─── データのセーブ・ロード処理 ───
+
+    // 指定したジャンルの「正解済み問題IDの配列」を取得する関数
+    function getClearedIds(genreIndex) {
+        const jsonData = localStorage.getItem(`keigo_cleared_ids_${genreIndex}`);
+        if (jsonData) {
+            try {
+                return JSON.parse(jsonData);
+            } catch(e) {
+                return [];
+            }
+        }
+        return [];
+    }
+
+    // 指定したジャンルの「正解済み問題IDの配列」を保存する関数
+    function saveClearedIds(genreIndex, idArray) {
+        localStorage.setItem(`keigo_cleared_ids_${genreIndex}`, JSON.stringify(idArray));
+    }
+
+    // タイトル画面のバッジ表示を更新する
+    function loadClearRecords() {
+        for (let i = 0; i < 3; i++) {
+            const clearedIds = getClearedIds(i);
+            const count = clearedIds.length;
+            const badge = document.getElementById(`badge-${i}`);
+            
+            if (count >= 20) {
+                badge.innerText = "👑クリア！(20/20)";
+                badge.classList.add('complete');
+            } else {
+                badge.innerText = `${count} / 20`;
+                badge.classList.remove('complete');
+            }
+        }
+    }
+
+    // 記録をすべて消去する
+    function resetStorage() {
+        if (confirm("これまでの累計正解クリア記録をすべてリセットしてもよろしいですか？")) {
+            for (let i = 0; i < 3; i++) {
+                localStorage.removeItem(`keigo_cleared_ids_${i}`);
+            }
+            loadClearRecords();
+            alert("記録をリセットしました！");
+        }
+    }
+</script>
+
+</body>
+</html>
